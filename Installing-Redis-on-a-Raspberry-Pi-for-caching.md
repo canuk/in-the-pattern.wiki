@@ -1,5 +1,3 @@
-# Installing Redis on a Raspberry Pi for caching
-
 If you want to configure caching to speed up web apps you may want to run on your Raspberry Pi. Or, it could be that some web apps, even require caching for their stable operation.
 
 Whatever the case may be, caching could be a life saver, when installed and configured properly.
