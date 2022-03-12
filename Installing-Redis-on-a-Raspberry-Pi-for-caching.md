@@ -128,33 +128,33 @@ fi
 
 set -e
 
-case &quot;$1&quot; in
+case "$1" in
   start)
-echo -n &quot;Starting $DESC: &quot;
+echo -n "Starting $DESC: "
 mkdir -p $RUNDIR
 touch $PIDFILE
 chown redis:redis $RUNDIR $PIDFILE
 chmod 755 $RUNDIR
 
-if [ -n &quot;$ULIMIT&quot; ]
+if [ -n "$ULIMIT" ]
 then
 ulimit -n $ULIMIT
 fi
 
 if start-stop-daemon --start --quiet --umask 007 --pidfile $PIDFILE --chuid redis:redis --exec $DAEMON -- $DAEMON_ARGS
 then
-echo &quot;$NAME.&quot;
+echo "$NAME.";
 else
-echo &quot;failed&quot;
+echo "failed"
 fi
 ;;
   stop)
-echo -n &quot;Stopping $DESC: &quot;
+echo -n "Stopping $DESC: "
 if start-stop-daemon --stop --retry forever/TERM/1 --quiet --oknodo --pidfile $PIDFILE --exec $DAEMON
 then
-echo &quot;$NAME.&quot;
+echo "$NAME."
 else
-echo &quot;failed&quot;
+echo "failed"
 fi
 rm -f $PIDFILE
 sleep 1
@@ -170,7 +170,7 @@ status_of_proc -p ${PIDFILE} ${DAEMON} ${NAME}
 ;;
 
   *)
-echo &quot;Usage: /etc/init.d/$NAME {start|stop|restart|force-reload|status}&quot; &gt;&amp;2
+echo "Usage: /etc/init.d/$NAME {start|stop|restart|force-reload|status}" >&2
 exit 1
 ;;
 esac
